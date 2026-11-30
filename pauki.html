@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ARACHNID — энциклопедия мира пауков: каталог, анатомия, образ жизни, интересные факты и мини-словарь.">
+  <meta name="theme-color" content="#14251f">
+  <title>ARACHNID — энциклопедия мира пауков</title>
+  <style>
+    /* ===== Базовые настройки ===== */
+    :root {
+      --color-primary: #183b31;
+      --color-primary-dark: #10251f;
+      --color-accent: #d79a52;
+      --color-accent-light: #f0c58f;
+      --color-bg: #f4f3ee;
+      --color-card: #ffffff;
+      --color-text: #26332e;
+      --color-muted: #68746e;
+      --color-line: #e4e5dc;
+      --radius: 18px;
+      --shadow: 0 12px 32px rgba(20, 37, 31, 0.09);
+      --container: 1160px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 95px;
+    }
+
+    body {
+      background: var(--color-bg);
+      color: var(--color-text);
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      line-height: 1.7;
+    }
+
+    img {
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--color-accent);
+      outline-offset: 4px;
+    }
+
+    .container {
+      width: min(var(--container), 92%);
+      margin-inline: auto;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 12px;
+      top: -60px;
+      z-index: 300;
+      padding: 10px 16px;
+      color: var(--color-primary-dark);
+      background: #fff;
+      border-radius: 10px;
+      font-weight: 700;
+    }
+
+    .skip-link:focus {
+      top: 12px;
+    }
+
+    /* ===== Шапка и навигация ===== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      color: #fff;
+      background: rgba(16, 37, 31, 0.97);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.16);
+      backdrop-filter: blur(12px);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 78px;
+      padding-block: 12px;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: #fff;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .logo-mark {
+      display: grid;
+      place-items: center;
+      width: 43px;
+      height: 43px;
+      border: 1px solid rgba(240, 197, 143, 0.65);
+      border-radius: 14px;
+      color: var(--color-accent-light);
+      font-size: 25px;
+    }
+
+    .logo-name {
+      display: block;
+      font-size: 1.12rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      line-height: 1.15;
+    }
+
+    .logo-caption {
+      display: block;
+      margin-top: 4px;
+      color: #c6d0ca;
+      font-size: 0.7rem;
+      letter-spacing: 0.04em;
+    }
+
+    .main-nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 7px 18px;
+      list-style: none;
+    }
+
+    .main-nav a {
+      display: inline-block;
+      padding: 7px 0;
+      color: #f2f4f0;
+      font-size: 0.91rem;
+      text-decoration: none;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .main-nav a:hover {
+      color: var(--color-accent-light);
+      border-color: var(--color-accent);
+    }
+
+    /* ===== Главный экран ===== */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      padding: clamp(72px, 11vw, 132px) 0;
+      color: #fff;
+      background:
+        radial-gradient(circle at 82% 22%, rgba(215, 154, 82, 0.22), transparent 24%),
+        radial-gradient(circle at 12% 100%, rgba(81, 132, 105, 0.36), transparent 35%),
+        linear-gradient(120deg, #10251f 0%, #1b4639 58%, #2c5b48 100%);
+    }
+
+    .hero::after {
+      position: absolute;
+      z-index: -1;
+      top: -150px;
+      right: -120px;
+      width: min(58vw, 650px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(240, 197, 143, 0.2);
+      border-radius: 50%;
+      background:
+        repeating-conic-gradient(from 7deg, transparent 0deg 14deg, rgba(240, 197, 143, 0.12) 14.2deg 14.5deg, transparent 14.7deg 30deg),
+        repeating-radial-gradient(circle, transparent 0 42px, rgba(240, 197, 143, 0.13) 43px 44px, transparent 45px 82px);
+      content: "";
+      opacity: 0.72;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      max-width: 790px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      color: var(--color-accent-light);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 34px;
+      height: 1px;
+      background: var(--color-accent);
+      content: "";
+    }
+
+    .hero h1 {
+      max-width: 800px;
+      margin-bottom: 18px;
+      font-size: clamp(2.4rem, 6vw, 4.7rem);
+      line-height: 1.07;
+      letter-spacing: -0.035em;
+    }
+
+    .hero h1 span {
+      color: var(--color-accent-light);
+    }
+
+    .hero p {
+      max-width: 700px;
+      margin-bottom: 30px;
+      color: #e1e9e3;
+      font-size: clamp(1.02rem, 2vw, 1.2rem);
+    }
+
+    .button-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 22px;
+      color: #1d2b24;
+      background: var(--color-accent-light);
+      border-radius: 999px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .button-link:hover {
+      transform: translateY(-3px);
+      background: #f6d5aa;
+    }
+
+    .button-link span {
+      font-size: 1.25rem;
+      line-height: 1;
+    }
+
+    /* ===== Общие стили разделов ===== */
+    .section {
+      padding-block: clamp(58px, 7vw, 88px);
+    }
+
+    .section-heading {
+      max-width: 780px;
+      margin-bottom: 32px;
+    }
+
+    .section-kicker {
+      display: block;
+      margin-bottom: 7px;
+      color: #a56d32;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+    }
+
+    .section h2 {
+      display: inline-block;
+      margin-bottom: 13px;
+      color: var(--color-primary);
+      font-size: clamp(1.8rem, 3.5vw, 2.45rem);
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+    }
+
+    .section-heading h2 {
+      padding-bottom: 12px;
+      border-bottom: 3px solid var(--color-accent);
+    }
+
+    .section-heading p,
+    .section-intro {
+      max-width: 850px;
+      color: var(--color-muted);
+      font-size: 1.04rem;
+    }
+
+    .section p + p {
+      margin-top: 13px;
+    }
+
+    /* ===== Короткие сведения ===== */
+    .intro-section {
+      background: #fff;
+    }
+
+    .intro-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+      align-items: start;
+      gap: 42px;
+    }
+
+    .quick-facts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px;
+    }
+
+    .quick-fact {
+      min-height: 145px;
+      padding: 20px;
+      background: #f5f5ef;
+      border: 1px solid var(--color-line);
+      border-radius: 15px;
+    }
+
+    .quick-fact strong {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--color-primary);
+      font-size: 1.05rem;
+    }
+
+    .quick-fact p {
+      color: var(--color-muted);
+      font-size: 0.93rem;
+    }
+
+    .fact-symbol {
+      display: inline-grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      margin-bottom: 12px;
+      color: #754d25;
+      background: #f2dfc6;
+      border-radius: 10px;
+      font-size: 1.2rem;
+    }
+
+    /* ===== Каталог ===== */
+    .catalog-section {
+      background: var(--color-bg);
+    }
+
+    .catalog-list {
+      display: grid;
+      gap: 26px;
+    }
+
+    .spider-card {
+      display: grid;
+      grid-template-columns: minmax(260px, 0.82fr) minmax(0, 1.18fr);
+      overflow: hidden;
+      background: var(--color-card);
+      border: 1px solid rgba(24, 59, 49, 0.07);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .spider-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 38px rgba(20, 37, 31, 0.14);
+    }
+
+    .spider-image {
+      position: relative;
+      min-height: 300px;
+      overflow: hidden;
+      background: #dce1d8;
+    }
+
+    .spider-image img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 300px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .spider-card:hover .spider-image img {
+      transform: scale(1.045);
+    }
+
+    .spider-body {
+      padding: clamp(23px, 3vw, 34px);
+    }
+
+    .spider-number {
+      display: inline-block;
+      margin-bottom: 10px;
+      color: #a56d32;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+    }
+
+    .spider-body h3 {
+      margin-bottom: 5px;
+      color: var(--color-primary);
+      font-size: clamp(1.35rem, 2.5vw, 1.7rem);
+      line-height: 1.25;
+    }
+
+    .latin-name {
+      display: block;
+      margin-bottom: 15px;
+      color: var(--color-muted);
+      font-size: 0.98rem;
+      font-weight: 400;
+    }
+
+    .spider-body p {
+      color: #4f5c55;
+    }
+
+    .spider-body h4 {
+      margin: 18px 0 6px;
+      color: #93602c;
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .feature-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 13px;
+    }
+
+    .feature-line span {
+      padding: 5px 10px;
+      color: #385347;
+      background: #edf2eb;
+      border-radius: 999px;
+      font-size: 0.82rem;
+    }
+
+    /* ===== Анатомия ===== */
+    .anatomy-section {
+      color: #edf2ed;
+      background: var(--color-primary-dark);
+    }
+
+    .anatomy-section .section-kicker {
+      color: var(--color-accent-light);
+    }
+
+    .anatomy-section h2 {
+      color: #fff;
+      border-color: var(--color-accent);
+    }
+
+    .anatomy-section .section-heading p,
+    .anatomy-section .section-intro {
+      color: #c6d2ca;
+    }
+
+    .anatomy-layout {
+      display: grid;
+      grid-template-columns: minmax(280px, 0.86fr) minmax(0, 1.14fr);
+      align-items: center;
+      gap: 36px;
+    }
+
+    .anatomy-visual {
+      padding: 22px;
+      background: #1a332b;
+      border: 1px solid rgba(240, 197, 143, 0.22);
+      border-radius: var(--radius);
+    }
+
+    .anatomy-visual svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .diagram-caption {
+      margin-top: 12px;
+      color: #c6d2ca;
+      font-size: 0.88rem;
+      text-align: center;
+    }
+
+    .anatomy-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px;
+    }
+
+    .anatomy-item {
+      padding: 17px;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+    }
+
+    .anatomy-item h3 {
+      margin-bottom: 5px;
+      color: var(--color-accent-light);
+      font-size: 1.03rem;
+    }
+
+    .anatomy-item p {
+      color: #d0dad3;
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+
+    .anatomy-extra {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 26px;
+    }
+
+    .anatomy-note {
+      padding: 22px;
+      background: #203d32;
+      border-left: 3px solid var(--color-accent);
+      border-radius: 0 13px 13px 0;
+    }
+
+    .anatomy-note h3 {
+      margin-bottom: 7px;
+      color: var(--color-accent-light);
+      font-size: 1.08rem;
+    }
+
+    .anatomy-note p {
+      color: #d0dad3;
+      font-size: 0.94rem;
+    }
+
+    /* ===== Образ жизни ===== */
+    .life-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .life-card {
+      padding: 26px;
+      background: #fff;
+      border: 1px solid var(--color-line);
+      border-radius: var(--radius);
+      box-shadow: 0 7px 22px rgba(20, 37, 31, 0.045);
+    }
+
+    .life-card h3 {
+      margin-bottom: 10px;
+      color: var(--color-primary);
+      font-size: 1.25rem;
+    }
+
+    .life-card p {
+      color: #59665f;
+    }
+
+    .life-card--wide {
+      grid-column: 1 / -1;
+      background: #eaf0e9;
+    }
+
+    .silk-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 24px;
+      margin-top: 14px;
+      padding-left: 21px;
+      color: #4f5d55;
+    }
+
+    .silk-list li::marker {
+      color: #b47739;
+    }
+
+    /* ===== Интересные факты и мифы ===== */
+    .facts-section {
+      background: #fff;
+    }
+
+    .facts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 38px;
+    }
+
+    .fact-card {
+      padding: 22px;
+      background: #f5f5ef;
+      border-radius: 15px;
+      border-top: 3px solid var(--color-accent);
+    }
+
+    .fact-card h3 {
+      margin-bottom: 8px;
+      color: var(--color-primary);
+      font-size: 1.06rem;
+      line-height: 1.35;
+    }
+
+    .fact-card p {
+      color: #5b6860;
+      font-size: 0.94rem;
+    }
+
+    .facts-subsection {
+      margin-top: 34px;
+    }
+
+    .facts-subsection > h3 {
+      margin-bottom: 18px;
+      color: var(--color-primary);
+      font-size: 1.45rem;
+    }
+
+    .myths-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .myth-card {
+      padding: 20px 22px;
+      border: 1px solid var(--color-line);
+      border-radius: 14px;
+    }
+
+    .myth-card h4 {
+      margin-bottom: 7px;
+      color: #8d5a2c;
+      font-size: 1rem;
+    }
+
+    .myth-card p {
+      color: #59665f;
+      font-size: 0.94rem;
+    }
+
+    .importance-panel {
+      margin-top: 36px;
+      padding: clamp(24px, 4vw, 38px);
+      color: #fff;
+      background: linear-gradient(120deg, #183b31, #2d5a46);
+      border-radius: var(--radius);
+    }
+
+    .importance-panel h3 {
+      margin-bottom: 9px;
+      color: var(--color-accent-light);
+      font-size: 1.4rem;
+    }
+
+    .importance-panel p {
+      max-width: 900px;
+      color: #e0e9e2;
+    }
+
+    /* ===== Мини-словарь ===== */
+    .glossary-section {
+      background: #f4f3ee;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: #fff;
+      border: 1px solid var(--color-line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .glossary-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .glossary-table caption {
+      padding: 18px 22px;
+      color: var(--color-primary);
+      font-weight: 800;
+      text-align: left;
+    }
+
+    .glossary-table th,
+    .glossary-table td {
+      padding: 14px 22px;
+      border-top: 1px solid var(--color-line);
+      vertical-align: top;
+    }
+
+    .glossary-table thead th {
+      color: #fff;
+      background: var(--color-primary);
+      border-top: 0;
+      font-size: 0.9rem;
+    }
+
+    .glossary-table tbody th {
+      width: 28%;
+      color: var(--color-primary);
+      font-weight: 800;
+    }
+
+    .glossary-table tbody tr:nth-child(even) {
+      background: #f8f8f4;
+    }
+
+    /* ===== Подвал и кнопка наверх ===== */
+    .site-footer {
+      padding: 30px 0;
+      color: #cbd6cf;
+      background: #0c1c17;
+      text-align: center;
+    }
+
+    .footer-logo {
+      margin-bottom: 7px;
+      color: var(--color-accent-light);
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+    }
+
+    .site-footer p {
+      font-size: 0.9rem;
+    }
+
+    .to-top {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 90;
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      color: #1d2b24;
+      background: var(--color-accent-light);
+      border: 0;
+      border-radius: 50%;
+      box-shadow: var(--shadow);
+      font-size: 1.35rem;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .to-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    /* ===== Адаптивность ===== */
+    @media (max-width: 900px) {
+      .header-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .main-nav ul {
+        justify-content: flex-start;
+      }
+
+      .intro-layout,
+      .anatomy-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .facts-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      html {
+        scroll-padding-top: 145px;
+      }
+
+      .main-nav ul {
+        gap: 4px 13px;
+      }
+
+      .main-nav a {
+        font-size: 0.84rem;
+      }
+
+      .spider-card {
+        grid-template-columns: 1fr;
+      }
+
+      .spider-image,
+      .spider-image img {
+        min-height: 235px;
+        max-height: 330px;
+      }
+
+      .quick-facts,
+      .anatomy-grid,
+      .anatomy-extra,
+      .life-grid,
+      .facts-grid,
+      .myths-list {
+        grid-template-columns: 1fr;
+      }
+
+      .life-card--wide {
+        grid-column: auto;
+      }
+
+      .silk-list {
+        grid-template-columns: 1fr;
+      }
+
+      .glossary-table th,
+      .glossary-table td {
+        padding: 11px 14px;
+      }
+
+      .glossary-table tbody th {
+        min-width: 145px;
+      }
+
+      .to-top {
+        right: 14px;
+        bottom: 14px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Перейти к содержанию</a>
+
+  <!-- Шапка сайта -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#top" aria-label="ARACHNID — на главную">
+        <span class="logo-mark" aria-hidden="true">✳</span>
+        <span>
+          <span class="logo-name">ARACHNID</span>
+          <span class="logo-caption">ЭНЦИКЛОПЕДИЯ МИРА ПАУКОВ</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <ul>
+          <li><a href="#about">О пауках</a></li>
+          <li><a href="#catalog">Каталог</a></li>
+          <li><a href="#anatomy">Анатомия</a></li>
+          <li><a href="#life">Образ жизни</a></li>
+          <li><a href="#facts">Факты</a></li>
+          <li><a href="#glossary">Словарь</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Главный баннер -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container hero-content">
+        <span class="eyebrow">Мир паукообразных</span>
+        <h1 id="hero-title">Больше, чем <span>восемь лапок</span></h1>
+        <p>Откройте удивительный мир паукообразных: узнайте, как устроено тело паука, зачем нужна паутина, чем питаются разные виды и какую роль эти животные играют в природе.</p>
+        <a class="button-link" href="#about">Начать знакомство <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <!-- Раздел 1. Знакомство с пауками -->
+    <section class="section intro-section" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-kicker">Раздел 01 · Знакомство</span>
+          <h2 id="about-title">Кто такие пауки?</h2>
+          <p>Пауки — одни из самых разнообразных и необычных обитателей нашей планеты.</p>
+        </div>
+
+        <div class="intro-layout">
+          <div>
+            <p>Они встречаются в лесах, пустынях, садах, горах и даже рядом с человеком. Одни плетут сложные ловчие сети, другие выслеживают добычу, прыгают на неё или подстерегают из укрытия. Их образ жизни, способы охоты и приспособления к окружающей среде удивительно разнообразны.</p>
+            <p>Энциклопедия ARACHNID приглашает познакомиться с биологией пауков: узнать, как устроено их тело, зачем нужна паутина, чем питаются разные виды и какую роль эти животные играют в природе.</p>
+          </div>
+
+          <div class="quick-facts" aria-label="Коротко о пауках">
+            <article class="quick-fact">
+              <span class="fact-symbol" aria-hidden="true">⌘</span>
+              <strong>Паукообразные</strong>
+              <p>Пауки относятся к классу паукообразных и отряду Araneae.</p>
+            </article>
+            <article class="quick-fact">
+              <span class="fact-symbol" aria-hidden="true">8</span>
+              <strong>Четыре пары ног</strong>
+              <p>У типичного паука восемь ходильных ног.</p>
+            </article>
+            <article class="quick-fact">
+              <span class="fact-symbol" aria-hidden="true">≠</span>
+              <strong>Не насекомые</strong>
+              <p>У насекомых шесть ног и три основные части тела.</p>
+            </article>
+            <article class="quick-fact">
+              <span class="fact-symbol" aria-hidden="true">〰</span>
+              <strong>Паутина</strong>
+              <p>Она нужна для ловли добычи, передвижения, укрытий и защиты яиц.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Раздел 2. Каталог пауков -->
+    <section class="section catalog-section" id="catalog" aria-labelledby="catalog-title">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-kicker">Раздел 02 · Каталог</span>
+          <h2 id="catalog-title">Знакомство с пауками</h2>
+          <p>Пять известных групп и видов — с разными особенностями внешнего вида, охоты и поведения.</p>
+        </div>
+
+        <div class="catalog-list">
+          <!-- Паук-крестовик -->
+          <article class="spider-card">
+            <div class="spider-image">
+              <img src="https://cdn.book-family.de/myhomebook/data/uploads/2023/09/gettyimages-157312120.jpg?impolicy=channel&amp;imwidth=992"
+                   alt="Паук-крестовик в центре круглой ловчей паутины">
+            </div>
+            <div class="spider-body">
+              <span class="spider-number">ВИД 01</span>
+              <h3>Паук-крестовик</h3>
+              <em class="latin-name">Araneus diadematus</em>
+              <p>Один из хорошо известных кругопрядов. На верхней стороне брюшка часто заметен светлый рисунок в форме креста, благодаря которому вид получил своё название. Крестовики строят колёсоподобные ловчие сети между растениями, заборами и другими опорами. Питаются преимущественно летающими насекомыми, попавшими в паутину.</p>
+              <h4>Ключевые особенности</h4>
+              <p>Ловчая круглая сеть; характерный светлый рисунок на брюшке; часто встречается в садах и на опушках.</p>
+              <div class="feature-line"><span>Круглая сеть</span><span>Сады и опушки</span><span>Ловля насекомых</span></div>
+            </div>
+          </article>
+
+          <!-- Каракурт -->
+          <article class="spider-card">
+            <div class="spider-image">
+              <img src="https://i0.wp.com/insektarium.net/wp-content/uploads/2023/03/Latrodectus.jpeg?ssl=1"
+                   alt="Тёмный каракурт с красными отметинами на брюшке">
+            </div>
+            <div class="spider-body">
+              <span class="spider-number">ВИД 02</span>
+              <h3>Каракурт</h3>
+              <em class="latin-name">Latrodectus tredecimguttatus</em>
+              <p>Каракурт относится к роду Latrodectus — группе пауков, известных как вдовы. У взрослых самок окраска обычно тёмная; на брюшке могут присутствовать красные или оранжевые отметины, выраженность которых меняется. Вид обитает в степных и засушливых районах Евразии. Укус каракурта может быть опасен для человека, поэтому паука нельзя трогать или пытаться ловить.</p>
+              <h4>Ключевые особенности</h4>
+              <p>Степные и засушливые местообитания; самки значительно крупнее самцов; требуется осторожность при встрече.</p>
+              <div class="feature-line"><span>Засушливые районы</span><span>Тёмная окраска</span><span>Не трогать</span></div>
+            </div>
+          </article>
+
+          <!-- Птицееды -->
+          <article class="spider-card">
+            <div class="spider-image">
+              <img src="https://2.bp.blogspot.com/-_76MZKb3ri0/UUNtcVF2mII/AAAAAAAANEY/-MeCvFOB1S4/s1600/largest_spider_1.jpg"
+                   alt="Крупный птицеед с густыми волосками на теле и ногах">
+            </div>
+            <div class="spider-body">
+              <span class="spider-number">ГРУППА 03</span>
+              <h3>Птицееды</h3>
+              <em class="latin-name">Theraphosidae</em>
+              <p>Птицееды — семейство крупных, часто густо покрытых волосками пауков. Многие виды живут в норах или укрытиях, а не используют большие круглые сети для ловли добычи. Они охотятся из засады на насекомых и других небольших животных. Некоторые виды способны сбрасывать раздражающие волоски с брюшка в качестве защиты.</p>
+              <h4>Ключевые особенности</h4>
+              <p>Крупное тело и заметные волоски; многие виды наземные или норные; не следует брать незнакомых пауков в руки.</p>
+              <div class="feature-line"><span>Крупное тело</span><span>Норы и укрытия</span><span>Защитные волоски</span></div>
+            </div>
+          </article>
+
+          <!-- Паук-скакунчик -->
+          <article class="spider-card">
+            <div class="spider-image">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Come_Closer%2C_Jumping_Spider_%28Salticidae%29_%286246035845%29.jpg/960px-Come_Closer%2C_Jumping_Spider_%28Salticidae%29_%286246035845%29.jpg"
+                   alt="Паук-скакунчик крупным планом с хорошо заметными передними глазами">
+            </div>
+            <div class="spider-body">
+              <span class="spider-number">ГРУППА 04</span>
+              <h3>Паук-скакунчик</h3>
+              <em class="latin-name">Семейство Salticidae</em>
+              <p>Скакунчики — активные охотники, которые обычно не ловят добычу в большой ловчей сети. Они внимательно осматривают окружающее пространство и могут совершать точные прыжки на добычу. У многих видов особенно хорошо развиты передние глаза, благодаря которым пауки способны различать детали и оценивать расстояние.</p>
+              <h4>Ключевые особенности</h4>
+              <p>Хорошее зрение для пауков; характерные прыжки; часто небольшие размеры и выразительные глаза.</p>
+              <div class="feature-line"><span>Активная охота</span><span>Точные прыжки</span><span>Развитое зрение</span></div>
+            </div>
+          </article>
+
+          <!-- Паук-волк -->
+          <article class="spider-card">
+            <div class="spider-image">
+              <img src="https://fanfishka.ru/forum/uploads/monthly_2018_01/9.jpg.a92955eb674ab5a4a02409ee03cfc833.jpg"
+                   alt="Самка паука-волка с молодыми паучками на спине">
+            </div>
+            <div class="spider-body">
+              <span class="spider-number">ГРУППА 05</span>
+              <h3>Паук-волк</h3>
+              <em class="latin-name">Семейство Lycosidae</em>
+              <p>Пауки-волки — преимущественно наземные охотники. Они активно передвигаются по почве и растительности в поисках добычи, а не полагаются на крупную ловчую сеть. У многих видов самка носит яйцевой кокон, прикреплённый к паутинным бородавкам, а после выхода молодые паучки некоторое время держатся на её спине.</p>
+              <h4>Ключевые особенности</h4>
+              <p>Активная охота; жизнь на земле и среди травы; у многих видов заметная забота самки о потомстве.</p>
+              <div class="feature-line"><span>Наземный охотник</span><span>Без ловчей сети</span><span>Забота о потомстве</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Раздел 3. Анатомия паука -->
+    <section class="section anatomy-section" id="anatomy" aria-labelledby="anatomy-title">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-kicker">Раздел 03 · Строение</span>
+          <h2 id="anatomy-title">Анатомия: как устроен паук</h2>
+          <p>Тело паука состоит из двух основных отделов: головогруди и брюшка. Они соединены узким стебельком — педицелем. Снаружи тело покрыто прочным наружным скелетом, который защищает животное и служит опорой для мышц.</p>
+        </div>
+
+        <div class="anatomy-layout">
+          <figure class="anatomy-visual">
+            <svg viewBox="0 0 520 420" role="img" aria-labelledby="diagram-title diagram-desc" xmlns="http://www.w3.org/2000/svg">
+              <title id="diagram-title">Упрощённая схема строения паука</title>
+              <desc id="diagram-desc">Схематичное изображение паука: головогрудь, брюшко, восемь ходильных ног и педицель.</desc>
+              <g fill="none" stroke="#d7a66e" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M205 163 L145 112 L77 96 L34 51"/><path d="M204 181 L128 174 L69 208 L27 247"/>
+                <path d="M206 205 L147 250 L101 309 L61 365"/><path d="M213 220 L180 289 L174 350 L159 393"/>
+                <path d="M306 163 L366 112 L434 96 L477 51"/><path d="M307 181 L383 174 L442 208 L484 247"/>
+                <path d="M305 205 L364 250 L410 309 L450 365"/><path d="M298 220 L331 289 L337 350 L352 393"/>
+              </g>
+              <path d="M225 155 C214 130 225 102 259 94 C293 102 304 130 293 155 C284 176 236 176 225 155Z" fill="#d7a66e" stroke="#f0c58f" stroke-width="4"/>
+              <path d="M259 178 C215 178 180 215 184 273 C188 333 217 368 259 370 C301 368 330 333 334 273 C338 215 303 178 259 178Z" fill="#8eaa91" stroke="#c2d5c1" stroke-width="4"/>
+              <path d="M259 166 L259 180" stroke="#f0c58f" stroke-width="7" stroke-linecap="round"/>
+              <g fill="#10251f" stroke="#f0c58f" stroke-width="2">
+                <circle cx="246" cy="125" r="7"/><circle cx="272" cy="125" r="7"/>
+              </g>
+              <g fill="none" stroke="#f0c58f" stroke-width="3" stroke-linecap="round">
+                <path d="M236 153 L224 166 M282 153 L294 166"/>
+                <path d="M246 368 L239 384 M259 370 L259 389 M272 368 L279 384"/>
+              </g>
+              <g fill="#f0c58f" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700">
+                <text x="12" y="25">Ходильные ноги</text>
+                <path d="M120 30 L88 77" stroke="#f0c58f" stroke-width="2" fill="none"/>
+                <text x="328" y="118">Головогрудь</text>
+                <path d="M322 123 L291 135" stroke="#f0c58f" stroke-width="2" fill="none"/>
+                <text x="345" y="290">Брюшко</text>
+                <path d="M339 286 L314 286" stroke="#f0c58f" stroke-width="2" fill="none"/>
+                <text x="18" y="410">Педицель соединяет отделы тела</text>
+                <path d="M227 392 L253 177" stroke="#f0c58f" stroke-width="1.5" fill="none" opacity=".8"/>
+              </g>
+            </svg>
+            <figcaption class="diagram-caption">Упрощённая схема основных отделов тела паука</figcaption>
+          </figure>
+
+          <div class="anatomy-grid">
+            <article class="anatomy-item">
+              <h3>Головогрудь</h3>
+              <p>Передний отдел тела, образованный слиянием головы и груди. На ней расположены глаза, ротовые органы и четыре пары ходильных ног.</p>
+            </article>
+            <article class="anatomy-item">
+              <h3>Брюшко</h3>
+              <p>Задний отдел тела. В нём находятся многие внутренние органы, дыхательные структуры и органы, связанные с производством шёлка.</p>
+            </article>
+            <article class="anatomy-item">
+              <h3>Ходильные ноги</h3>
+              <p>Четыре пары ног помогают передвигаться, удерживаться на поверхностях, ощупывать предметы и взаимодействовать с паутиной.</p>
+            </article>
+            <article class="anatomy-item">
+              <h3>Хелицеры</h3>
+              <p>Ротовые придатки, заканчивающиеся клыками. У многих видов через них вводится яд, помогающий обездвижить добычу.</p>
+            </article>
+            <article class="anatomy-item">
+              <h3>Педипальпы</h3>
+              <p>Парные придатки рядом с хелицерами. Они участвуют в осязании и удерживании пищи.</p>
+            </article>
+            <article class="anatomy-item">
+              <h3>Глаза</h3>
+              <p>У многих пауков восемь простых глаз, но число и расположение глаз различаются.</p>
+            </article>
+            <article class="anatomy-item">
+              <h3>Паутинные бородавки</h3>
+              <p>Наружные органы на задней части брюшка, через которые выходит шёлк, производимый специальными железами.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="anatomy-extra">
+          <article class="anatomy-note">
+            <h3>Как пауки воспринимают мир?</h3>
+            <p>Зрение у пауков развито неодинаково. Скакунчики активно используют зрение при охоте. Многие другие виды сильнее полагаются на прикосновения и колебания: чувствительные волоски и органы на ногах помогают обнаруживать движение воздуха, вибрации поверхности и присутствие добычи.</p>
+          </article>
+          <article class="anatomy-note">
+            <h3>Как пауки растут?</h3>
+            <p>Наружный скелет не растёт вместе с телом, поэтому пауки периодически линяют. Во время линьки старый покров сбрасывается, а новый постепенно затвердевает. В этот период животное особенно уязвимо и обычно старается оставаться в укрытии.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Раздел 4. Образ жизни -->
+    <section class="section" id="life" aria-labelledby="life-title">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-kicker">Раздел 04 · Поведение</span>
+          <h2 id="life-title">Образ жизни пауков</h2>
+          <p>Место обитания, питание, способы охоты и использование шёлка зависят от вида.</p>
+        </div>
+
+        <div class="life-grid">
+          <article class="life-card">
+            <h3>Где живут пауки?</h3>
+            <p>Пауки освоили множество наземных местообитаний: лесную подстилку, траву, кустарники, кроны деревьев, пустыни, горные районы, пещеры и человеческие постройки. Разные виды приспособлены к разным условиям. Одни строят убежища в почве, другие прячутся под корой, камнями или листьями, третьи живут на ловчих сетях.</p>
+          </article>
+          <article class="life-card">
+            <h3>Чем питаются?</h3>
+            <p>Большинство пауков — хищники. Их добычей чаще всего становятся насекомые и другие мелкие членистоногие, хотя крупные виды могут охотиться на более крупную добычу. Пауки ловят жертв в сети, преследуют их, подкрадываются или нападают из засады.</p>
+            <p>У многих видов пищеварительные жидкости помогают разжижать ткани добычи, после чего паук всасывает получившуюся жидкость.</p>
+          </article>
+          <article class="life-card life-card--wide">
+            <h3>Зачем нужна паутина?</h3>
+            <p>Паутина — материал, который пауки производят с помощью специальных шёлковых желёз. Её свойства и назначение различаются у разных видов. Шёлк может быть прочным, эластичным и очень тонким.</p>
+            <ul class="silk-list">
+              <li>Ловчие сети помогают удерживать насекомых и другую добычу.</li>
+              <li>Страховочная нить помогает пауку не упасть и иногда служит маршрутом возвращения.</li>
+              <li>Шёлк используется для строительства убежищ и укрытий.</li>
+              <li>Из паутины формируются яйцевые коконы, защищающие яйца.</li>
+              <li>Некоторые молодые пауки используют тонкие нити, чтобы переноситься потоками воздуха.</li>
+            </ul>
+          </article>
+          <article class="life-card">
+            <h3>Охота и защита</h3>
+            <p>Не все пауки плетут ловчие сети. Скакунчики и пауки-волки активно ищут добычу, а некоторые виды подстерегают её возле входа в нору. Для защиты пауки могут скрываться, маскироваться, убегать, принимать угрожающую позу или использовать защитные волоски. Поведение зависит от вида.</p>
+          </article>
+          <article class="life-card">
+            <h3>Размножение и развитие</h3>
+            <p>Во время размножения самец передаёт сперму самке с помощью специализированных участков педипальп. Самка откладывает яйца, часто заключая их в шёлковый кокон. Молодые пауки после выхода из яиц постепенно расселяются и растут, проходя несколько линек. Детали жизненного цикла сильно различаются у разных видов.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Раздел 5. Интересные факты, рекорды и мифы -->
+    <section class="section facts-section" id="facts" aria-labelledby="facts-title">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-kicker">Раздел 05 · Познавательное</span>
+          <h2 id="facts-title">Интересные факты, рекорды и мифы</h2>
+          <p>Некоторые особенности пауков могут удивить: не все они строят ловчие сети, а число глаз у разных видов отличается.</p>
+        </div>
+
+        <div class="facts-grid">
+          <article class="fact-card">
+            <h3>Не все пауки плетут сети для охоты</h3>
+            <p>Скакунчики и пауки-волки активно преследуют добычу, хотя могут использовать шёлк для страховки или убежища.</p>
+          </article>
+          <article class="fact-card">
+            <h3>Паутина нужна не только для ловли</h3>
+            <p>Её используют для перемещения, защиты яиц, строительства укрытий и других задач.</p>
+          </article>
+          <article class="fact-card">
+            <h3>У пауков не всегда восемь глаз</h3>
+            <p>У многих видов их восемь, но у некоторых — шесть, четыре, два или глаза отсутствуют.</p>
+          </article>
+          <article class="fact-card">
+            <h3>Пауки — не насекомые</h3>
+            <p>У пауков восемь ног и две основные части тела, у насекомых — шесть ног и три отдела тела.</p>
+          </article>
+          <article class="fact-card">
+            <h3>Некоторые пауки путешествуют по воздуху</h3>
+            <p>Молодые особи отдельных видов выпускают тонкие шёлковые нити, которые подхватываются воздушными потоками. Это явление называют ballooning.</p>
+          </article>
+          <article class="fact-card">
+            <h3>Пауки важны для экосистем</h3>
+            <p>Они поедают множество насекомых и сами служат пищей для других животных.</p>
+          </article>
+        </div>
+
+        <section class="facts-subsection" aria-labelledby="records-title">
+          <h3 id="records-title">Рекорды и необычные способности</h3>
+          <p>Среди пауков есть очень маленькие виды, почти незаметные невооружённым глазом, и крупные птицееды с размахом ног в десятки сантиметров. Точные рекорды зависят от того, что измеряют: длину тела, массу или размах ног. Поэтому важно указывать критерий и источник каждого рекорда, а не писать одно универсальное утверждение о «самом большом пауке».</p>
+        </section>
+
+        <section class="facts-subsection" aria-labelledby="myths-title">
+          <h3 id="myths-title">Мифы и заблуждения</h3>
+          <div class="myths-list">
+            <article class="myth-card">
+              <h4>Миф: все пауки опасны для человека.</h4>
+              <p><strong>Факт:</strong> большинство видов не представляют серьёзной опасности для людей и обычно избегают контакта. Однако некоторые виды имеют медицински значимый яд.</p>
+            </article>
+            <article class="myth-card">
+              <h4>Миф: пауки — это насекомые.</h4>
+              <p><strong>Факт:</strong> пауки — паукообразные, отдельная группа членистоногих.</p>
+            </article>
+            <article class="myth-card">
+              <h4>Миф: каждый паук ловит добычу в паутину.</h4>
+              <p><strong>Факт:</strong> многие пауки охотятся без ловчей сети — преследуют добычу или нападают из засады.</p>
+            </article>
+            <article class="myth-card">
+              <h4>Миф: пауки всегда имеют восемь глаз.</h4>
+              <p><strong>Факт:</strong> число глаз зависит от группы; у некоторых видов их меньше или они отсутствуют.</p>
+            </article>
+          </div>
+        </section>
+
+        <article class="importance-panel">
+          <h3>Почему пауки полезны?</h3>
+          <p>Пауки — важные хищники в природных сообществах. Они регулируют численность насекомых и других мелких беспозвоночных, в том числе некоторых видов, которые могут вредить растениям. Одновременно сами пауки входят в пищевые цепи и служат добычей для птиц, рептилий, амфибий и других животных. Сохранение мест их обитания помогает поддерживать биоразнообразие.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Раздел 6. Мини-словарь -->
+    <section class="section glossary-section" id="glossary" aria-labelledby="glossary-title">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-kicker">Раздел 06 · Термины</span>
+          <h2 id="glossary-title">Мини-словарь</h2>
+          <p>Основные термины, которые помогут лучше понять строение и особенности пауков.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="glossary-table">
+            <caption>Термины и их значения</caption>
+            <thead>
+              <tr>
+                <th scope="col">Термин</th>
+                <th scope="col">Значение</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Арахнология</th><td>Раздел зоологии, изучающий паукообразных.</td></tr>
+              <tr><th scope="row">Паукообразные</th><td>Класс членистоногих, к которому относятся пауки, скорпионы, клещи и сенокосцы.</td></tr>
+              <tr><th scope="row">Отряд Araneae</th><td>Научное название отряда настоящих пауков.</td></tr>
+              <tr><th scope="row">Головогрудь</th><td>Передний отдел тела паука, в котором объединены голова и грудь.</td></tr>
+              <tr><th scope="row">Брюшко</th><td>Задний отдел тела паука.</td></tr>
+              <tr><th scope="row">Хелицеры</th><td>Ротовые придатки с клыками.</td></tr>
+              <tr><th scope="row">Педипальпы</th><td>Парные придатки рядом с ротовыми органами.</td></tr>
+              <tr><th scope="row">Паутинные бородавки</th><td>Органы, через которые выходит шёлк.</td></tr>
+              <tr><th scope="row">Линька</th><td>Сбрасывание старого наружного покрова для роста.</td></tr>
+              <tr><th scope="row">Яйцевой кокон</th><td>Шёлковая оболочка, в которой находятся яйца паука.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Подвал сайта -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-logo">ARACHNID</div>
+      <p>Энциклопедия мира пауков · Информационные материалы для учебного сайта</p>
+      <p>«Больше, чем восемь лапок»</p>
+    </div>
+  </footer>
+
+  <!-- Кнопка возврата к началу страницы -->
+  <button class="to-top" id="toTop" type="button" aria-label="Вернуться в начало страницы">↑</button>
+
+  <script>
+    // Показываем кнопку возврата наверх после прокрутки страницы.
+    const toTopButton = document.getElementById('toTop');
+
+    window.addEventListener('scroll', () => {
+      toTopButton.classList.toggle('visible', window.scrollY > 420);
+    }, { passive: true });
+
+    toTopButton.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Плавно проявляем карточки при появлении в области просмотра.
+    const cards = document.querySelectorAll('.spider-card, .life-card, .fact-card, .myth-card');
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries, currentObserver) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            currentObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      cards.forEach((card) => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(18px)';
+        card.style.transition = 'opacity 0.55s ease, transform 0.55s ease';
+        observer.observe(card);
+      });
+
+      const revealStyle = document.createElement('style');
+      revealStyle.textContent = '.is-visible { opacity: 1 !important; transform: translateY(0) !important; }';
+      document.head.appendChild(revealStyle);
+    }
+  </script>
+</body>
+</html>
